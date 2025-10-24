@@ -96,4 +96,11 @@ Database: MongoDB (with Mongoose)
 Authentication: bcrypt / JWT!
 
 
+-authorization
+
+-the user will not be able to access the second page if the did not previosly sign in
+
+
+
+
 [alt text](<../../../../Desktop/Screenshot 2025-10-24 at 13.06.35.png>)
