@@ -104,3 +104,4 @@ Authentication: bcrypt / JWT!
 
 
 [alt text](<../../../../Desktop/Screenshot 2025-10-24 at 13.06.35.png>)
+

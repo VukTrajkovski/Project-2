@@ -1,0 +1,181 @@
+
+
+  <!-- Filter Dropdown -->
+  <label for="filter">Filter:</label>
+  <select id="filter" onchange="filterMovies()">
+    <option value="all">All</option>
+    <option value="watched">Watched</option>
+    <option value="unwatched">Unwatched</option>
+  </select>
+
+  <!-- Movies List -->
+  <div class="movies-list">
+    <h3>Movies</h3>
+    <ul id="movie-list">
+      <% movies.forEach(movie => { %>
+        <li 
+          class="movie-item <%= movie.hasWatched ? 'watched' : 'unwatched' %>"
+          data-status="<%= movie.hasWatched ? 'watched' : 'unwatched' %>"
+        >
+          <strong><%= movie.name %></strong> - 
+          <%= movie.genre %> - 
+          <%= movie.imdbRating %>⭐
+
+          <% if (movie.plot) { %>
+            <p><%= movie.plot %></p>
+          <% } %>
+
+          <form action="/movies/<%= movie._id %>/toggle" method="POST" style="display:inline;">
+            <button type="submit" class="toggle-btn">
+              <%= movie.hasWatched ? 'Unwatch' : 'Mark Watched' %>
+            </button>
+          </form>
+
+          <form action="/movies/<%= movie._id %>/delete" method="POST" style="display:inline;">
+            <button type="submit" class="delete-btn"> Delete</button>
+          </form>
+        </li>
+      <% }) %>
+    </ul>
+  </div>
+
+  <!-- Add Movie Form -->
+  <div class="movie-form">
+    <h3>Add a New Movie</h3>
+    <form action="/add-movie" method="POST">
+      <input type="text" name="name" placeholder="Movie Name" required>
+      <input type="text" name="imdbRating" placeholder="IMDb Rating">
+      <input type="text" name="plot" placeholder="Plot">
+      <input type="text" name="genre" placeholder="Genre">
+      <button type="submit">Add Movie</button>
+    </form>
+  </div>
+</div>
+
+<!-- Styles & Script -->
+<style>
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    background: linear-gradient(135deg, #1a1a1a, #333);
+    color: #f5f5f5;
+    min-height: 100vh;
+  }
+
+  .movies-page {
+    max-width: 900px;
+    margin: 2em auto;
+    background: #222;
+    padding: 2em;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  }
+
+  h2, h3 {
+    text-align: center;
+    color: #ffcc00;
+  }
+
+  select {
+    background-color: #444;
+    color: #fff;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+  }
+
+  ul {
+    list-style-type: none;
+    padding: 0;
+  }
+
+  li {
+    background-color: #2b2b2b;
+    margin-bottom: 15px;
+    padding: 15px;
+    border-radius: 8px;
+    transition: background-color 0.3s;
+  }
+
+  li:hover {
+    background-color: #383838;
+  }
+
+  .watched {
+    text-decoration: line-through;
+    opacity: 0.7;
+    background-color: #2e2e2e;
+  }
+
+  button {
+    margin-left: 8px;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+
+  .toggle-btn {
+    background-color: #00b894;
+    color: white;
+  }
+
+  .toggle-btn:hover {
+    background-color: #019875;
+  }
+
+  .delete-btn {
+    background-color: #d63031;
+    color: white;
+  }
+
+  .delete-btn:hover {
+    background-color: #b71c1c;
+  }
+
+  .movie-form {
+    margin-top: 25px;
+    text-align: center;
+  }
+
+  .movie-form input {
+    padding: 8px;
+    margin: 5px;
+    border-radius: 5px;
+    border: none;
+    background-color: #444;
+    color: #fff;
+  }
+
+  .movie-form button {
+    background-color: #ffcc00;
+    color: #222;
+  }
+
+  .movie-form button:hover {
+    background-color: #e6b800;
+  }
+</style>
+
+<script>
+  // Filter movies by watched/unwatched/all
+  function filterMovies() {
+    const filter = document.getElementById('filter').value;
+    const movies = document.querySelectorAll('.movie-item');
+
+    movies.forEach(movie => {
+      if (filter === 'all' || movie.dataset.status === filter) {
+        movie.style.display = '';
+      } else {
+        movie.style.display = 'none';
+      }
+    });
+  }
+</script>
+
+<%- include('partials/footer') %>
+
+
+

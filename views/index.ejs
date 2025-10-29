@@ -1,0 +1,48 @@
+
+
+<%- include('partials/header') %>
+
+<div class="home-page">
+  <h1>Welcome to Movie Watchlist</h1>
+  <p>Keep track of the movies you’ve watched!</p>
+
+  <div class="home-buttons">
+    <a href="/signup" class="btn">Sign Up</a>
+    <a href="/signin" class="btn">Sign In</a>
+  </div>
+</div>
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #222;
+    color: #fff;
+    text-align: center;
+    margin: 0;
+    padding: 50px;
+  }
+
+  h1 {
+    color: #ffcc00;
+  }
+
+  .home-buttons {
+    margin-top: 20px;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 10px 20px;
+    margin: 5px;
+    background-color: #00b894;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 5px;
+  }
+
+  .btn:hover {
+    background-color: #019875;
+  }
+</style>
+
+<%- include('partials/footer') %>
